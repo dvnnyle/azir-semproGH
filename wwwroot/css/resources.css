@@ -508,15 +508,6 @@
     text-transform: uppercase;
 }
 
-.resource-detail__description {
-    color: #cbd5e1;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-}
-
 .resource-detail__actions {
     border-top: 1px solid rgba(148, 163, 184, 0.3);
     display: flex;

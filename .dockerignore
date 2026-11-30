@@ -6,3 +6,6 @@ obj/
 *.user
 .git/
 node_modules/
+# trengs ikke i imaget: tester og lokale rapportfiler
+azir-sempro.Tests/
+.d/

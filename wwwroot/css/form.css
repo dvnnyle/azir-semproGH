@@ -326,14 +326,6 @@
     text-decoration: none;
 }
 
-.ressurs-btn--liten {
-    align-self: flex-start;
-    flex: none;
-    font-size: 14px;
-    height: 36px;
-    padding: 0 16px;
-}
-
 .ressurs-btn--cancel {
     background: #0f1729;
     border: 1px solid #64748b;

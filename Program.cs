@@ -42,8 +42,12 @@ builder.Services.AddHsts(options =>
 });
 
 //database connection
+// Settes med miljøvariabelen ConnectionStrings__DefaultConnection (Docker gjør det selv),
+// så ingen passord ligger i Git. Se Documentation/oppsett.md.
 var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
+    builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Mangler tilkobling til databasen. Sett ConnectionStrings__DefaultConnection, se Documentation/oppsett.md.");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
