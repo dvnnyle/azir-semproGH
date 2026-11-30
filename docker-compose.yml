@@ -50,7 +50,11 @@ services:
       - ./Data/sql/points.sql:/docker-entrypoint-initdb.d/08-points.sql:ro
       - ./Data/sql/restrict-app-user.sql:/docker-entrypoint-initdb.d/10-restrict-app-user.sql:ro
     healthcheck:
-      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      # healthcheck.sh --connect kobler til over TCP. Ved første oppstart kjører MariaDB en
+      # midlertidig server uten nettverk mens init-skriptene kjøres, så databasen blir ikke
+      # "healthy" før den ekte serveren er klar. mariadb-admin ping svarte allerede mot den
+      # midlertidige serveren, og da krasjet appen første gang.
+      test: ["CMD", "healthcheck.sh", "--connect"]
       interval: 5s
       timeout: 5s
       retries: 10
