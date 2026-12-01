@@ -18,6 +18,9 @@ Appen er laget med ASP.NET Core MVC og MariaDB, og kjører i Docker.
 | [dvnnyle](https://github.com/dvnnyle) | Danny Nguyen Le |
 | JosephMTP | Joseph Trung Minh Pham |
 | [ekkkxs](https://github.com/ekkkxs) | Nikolai Muldsvor |
+| erikhki | Erik Hodneland Kildehaug |
+
+
 
 ## Kom i gang
 
