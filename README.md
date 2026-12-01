@@ -16,6 +16,7 @@ Appen er laget med ASP.NET Core MVC og MariaDB, og kjører i Docker.
 | GitHub-brukernavn | Fullt navn |
 |---|---|
 | [dvnnyle](https://github.com/dvnnyle) | Danny Nguyen Le |
+| JosephMTP | Joseph Trung Minh Pham |
 
 ## Kom i gang
 
