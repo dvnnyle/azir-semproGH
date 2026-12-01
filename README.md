@@ -19,6 +19,7 @@ Appen er laget med ASP.NET Core MVC og MariaDB, og kjører i Docker.
 | JosephMTP | Joseph Trung Minh Pham |
 | [ekkkxs](https://github.com/ekkkxs) | Nikolai Muldsvor |
 | erikhki | Erik Hodneland Kildehaug |
+| [Rahmanudin123](https://github.com/Rahmanudin123) |Rahmanudin Manan
 
 
 
