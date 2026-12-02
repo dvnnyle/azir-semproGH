@@ -140,7 +140,8 @@ using (var scope = app.Services.CreateScope())
         var testbrukere = new[]
         {
             (Epost: "admin@krisis.no", Passord: "!Krisis123", Rolle: AppRoles.Admin, Fornavn: "Admin", Etternavn: "Krisis"),
-            (Epost: "bruker@heimevernet.no", Passord: "!Heimervernet123", Rolle: AppRoles.Heimevernet, Fornavn: "HV", Etternavn: "Bruker")
+            (Epost: "bruker@heimevernet.no", Passord: "!Heimervernet123", Rolle: AppRoles.Heimevernet, Fornavn: "HV", Etternavn: "Bruker"),
+            (Epost: "privat@krisis.no", Passord: "!Privat123", Rolle: AppRoles.Privatperson, Fornavn: "Privat", Etternavn: "Person")
         };
 
         foreach (var (epost, passord, rolle, fornavn, etternavn) in testbrukere)
