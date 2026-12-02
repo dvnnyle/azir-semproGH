@@ -22,14 +22,15 @@ Registreringsskjemaet kan ikke velge eller gi rollene Admin, Heimevernet eller B
 
 ## Testbrukere
 
-Når appen kjører i Development, opprettes to testbrukere automatisk ved oppstart. Docker-oppsettet bruker Development, så de finnes når du følger «Kom i gang» i README. E-post og passord står i [README](../README.md#testbrukere).
+Når appen kjører i Development, opprettes tre testbrukere automatisk ved oppstart. Docker-oppsettet bruker Development, så de finnes når du følger «Kom i gang» i README. E-post og passord står i [README](../README.md#testbrukere).
 
 | Rolle | E-post | Kommer til etter innlogging |
 |---|---|---|
 | Admin | `admin@krisis.no` | Portalen på `/Admin` |
 | Heimevernet | `bruker@heimevernet.no` | Portalen på `/Admin` |
+| Privatperson | `privat@krisis.no` | Kartet på `/Map` |
 
-I produksjon opprettes ingen testbrukere. Privatpersoner kommer til kartet etter innlogging.
+I produksjon opprettes ingen testbrukere.
 
 Vil du teste som Privatperson, registrerer du en ny konto på `/register`.
 

@@ -10,6 +10,8 @@ I en krise trenger Heimevernet raskt oversikt over hvilke ressurser som finnes, 
 
 Appen er laget med ASP.NET Core MVC og MariaDB, og kjører i Docker.
 
+Du kan prøve appen uten å installere noe på [krisis.voidrift.no](https://krisis.voidrift.no/).
+
 ## Medlemmer [G14]
 
 <!-- Hvert medlem legger inn en egen rad med GitHub-brukernavn og fullt navn. -->
@@ -38,7 +40,7 @@ Har du ikke Git, kan du laste ned koden fra GitHub med Code → Download ZIP, pa
 
 **2. Start**
 
-Kopier kommandoene som de står. Passordene er bare for lokal testing.
+Kopier kommandoene som de står, eller bytt ut databasepassordene mellom anførselstegnene med dine egne. Bruk bare bokstaver, tall og bindestrek. Databasen husker passordene fra første oppstart, så bruk de samme hver gang.
 
 Windows (PowerShell):
 
@@ -70,8 +72,9 @@ Disse opprettes automatisk når appen kjører i Development, som er standard med
 |---|---|---|
 | Admin | `admin@krisis.no` | `!Krisis123` |
 | Heimevernet | `bruker@heimevernet.no` | `!Heimervernet123` |
+| Privatperson | `privat@krisis.no` | `!Privat123` |
 
-Begge kommer til portalen etter innlogging. Andre kan registrere seg selv på `/register` og får rollen Privatperson. Se [Brukere og roller](Documentation/brukere.md) for hva hver rolle kan gjøre.
+Admin og Heimevernet kommer til portalen etter innlogging, og Privatperson kommer til kartet. Nye brukere kan registrere seg selv på `/register` og får rollen Privatperson. Se [Brukere og roller](Documentation/brukere.md) for hva hver rolle kan gjøre.
 
 ## Dokumentasjon
 
@@ -92,6 +95,7 @@ Vi har brukt GitHub Copilot, Claude og ChatGPT som hjelp i utviklingen. Hva vi b
 
 ## Lenker
 
+- [Nettsiden](https://krisis.voidrift.no/)
 - [GitHub](https://github.com/dvnnyle/azir-semproGH)
 - [Trello](https://trello.com/b/9TofOcKn/azir-semproTL)
 - [Figma](https://www.figma.com/design/43vJYUOC0oBQ4l5ZFmEe3o/azir-semproFM?t=pe3a3mwMyu3gA6o4-1)
