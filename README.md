@@ -22,6 +22,8 @@ Du kan prøve appen uten å installere noe på [krisis.voidrift.no](https://kris
 | [ekkkxs](https://github.com/ekkkxs) | Nikolai Muldsvor |
 | erikhki | Erik Hodneland Kildehaug |
 | [Rahmanudin123](https://github.com/Rahmanudin123) |Rahmanudin Manan
+| [Hasanerdogan06](https://github.com/ditt-Hasanerdogan06) | Hasan Burhan Erdogan |
+
 
 
 
