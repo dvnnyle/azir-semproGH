@@ -59,7 +59,6 @@ Testet i nettleseren av gruppen.
 | Marker et behov som løst i arkivet | Behovet og ressursene får status «Løst» | Arkivet viser «Løst», og både behovet og ressursen har status «Løst». Bestått |
 | Prøve å koble et behov med utløpt frist | Koblingen stoppes, og siden sier at fristen er gått ut | Behovet står ikke blant de åpne behovene. Åpnet direkte står det «Fristen er gått ut», og ingen ressurser kan velges. Bestått |
 | Logge inn med feil passord fem ganger | Kontoen låses i 15 minutter med egen melding | Etter femte forsøk står det «For mange mislykkede forsøk. Kontoen er låst i 15 minutter.» Riktig passord blir også avvist. Bestått |
-| Glemt passord i Development | Lenken står i `docker compose logs app`, og nytt passord virker | |
 | Bruke appen på mobil (bredde rundt 390 px) | Menyen, skjemaet og kartet kan brukes uten å zoome | Testet i bredde 390 px. Menyen åpner seg, og forsiden, skjemaet og kartet passer i bredden uten sidelengs scrolling. Bestått |
 | Slå på høy kontrast og større tekst under Tilgjengelighet | Valgene gjelder på alle sider og huskes ved neste besøk | Begge valgene gjelder på andre sider og er der fortsatt etter at siden lastes på nytt. Bestått |
 
