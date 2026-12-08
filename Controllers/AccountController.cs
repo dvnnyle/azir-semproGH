@@ -37,6 +37,7 @@ public class AccountController : Controller
     {
         return View(new LoginViewModel
         {
+            // Accept only local return paths so login cannot redirect users to an attacker-controlled site.
             ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null
         });
     }
@@ -59,6 +60,7 @@ public class AccountController : Controller
 
         if (result.Succeeded)
         {
+            // Revalidate the submitted return URL; never perform an external redirect after login.
             if (Url.IsLocalUrl(model.ReturnUrl))
             {
                 return LocalRedirect(model.ReturnUrl!);
@@ -131,6 +133,7 @@ public class AccountController : Controller
             return View(model);
         }
 
+        // Public registration can only grant the ordinary user role, never a privileged role.
         var roleResult = await userManager.AddToRoleAsync(identityUser, AppRoles.Privatperson);
         if (!roleResult.Succeeded)
         {
@@ -522,6 +525,7 @@ public class AccountController : Controller
     private async Task<Submission?> GetOwnedSubmissionAsync(int id)
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        // Scope the lookup to the signed-in owner to prevent changing another user's submission by ID.
         return await database.Submissions.FirstOrDefaultAsync(submission =>
             submission.SubmissionId == id && submission.IdentityUserId == userId);
     }

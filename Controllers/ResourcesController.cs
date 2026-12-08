@@ -17,6 +17,7 @@ public class ResourcesController : Controller
 
     public async Task<IActionResult> Index([FromQuery] ResourceListViewModel filters)
     {
+        // Data Annotations are checked server-side before filter values reach the query.
         if (filters.FromDate.HasValue && filters.ToDate.HasValue && filters.FromDate > filters.ToDate)
         {
             ModelState.AddModelError(nameof(filters.ToDate), "Til-datoen kan ikke være før fra-datoen.");
@@ -38,6 +39,8 @@ public class ResourcesController : Controller
         if (!string.IsNullOrWhiteSpace(filters.Search))
         {
             var search = filters.Search.Trim();
+            // Keep user input as a LINQ value so EF Core sends it as a SQL parameter,
+            // rather than concatenating it into executable SQL.
             submissions = submissions.Where(submission =>
                 submission.Tittel.Contains(search) ||
                 submission.Adresse.Contains(search) ||

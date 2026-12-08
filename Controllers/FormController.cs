@@ -10,6 +10,7 @@ using azir_sempro.Models;
 
 namespace azir_sempro.Controllers;
 
+// All submission workflow actions require an authenticated user.
 [Authorize]
 public class FormController : Controller
 {
@@ -209,6 +210,7 @@ public class FormController : Controller
 
     private async Task ValidateSubmissionFieldsAsync(FormViewModel model)
     {
+        // Validate submitted values on the server; browser-side form validation is not trusted.
         if (string.IsNullOrWhiteSpace(model.Tittel))
         {
             ModelState.AddModelError(nameof(model.Tittel), "Du ma gi ressursen en tittel.");
@@ -237,6 +239,7 @@ public class FormController : Controller
         out List<PunktDto> points,
         out string error)
     {
+        // Bound and validate map JSON before deserialization/use, including coordinate ranges and point count.
         points = [];
         error = "Kartpunktene er ugyldige. Tegn omradet eller sett en nal pa nytt.";
 

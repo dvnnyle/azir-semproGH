@@ -8,6 +8,7 @@ using azir_sempro.Services;
 
 namespace azir_sempro.Controllers;
 
+// Every action in the admin portal requires one of these trusted roles.
 [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Heimevernet}")]
 public class AdminController : Controller
 {
