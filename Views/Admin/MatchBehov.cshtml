@@ -92,6 +92,8 @@
         <script src="~/lib/leaflet/dist/leaflet.min.js"></script>
         <script src="~/js/ressurs-kart.js" asp-append-version="true"></script>
         <script nonce="@(Context.Items["CspNonce"])">
+            // Html.Raw bypasses Razor encoding; these values must remain JSON-serialized
+            // server data, and arbitrary user text must not be interpolated into this script.
             const ressurser = @Html.Raw(JsonSerializer.Serialize(Model.Kandidater
                 .Where(kandidat => kandidat.Ressurs.Sted is not null)
                 .Select(kandidat => new { tittel = kandidat.Ressurs.Tittel, lat = kandidat.Ressurs.Sted!.Lat, lng = kandidat.Ressurs.Sted!.Lng })));

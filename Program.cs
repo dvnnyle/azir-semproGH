@@ -10,6 +10,7 @@ using azir_sempro.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Do not disclose the web server implementation in response headers.
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
@@ -36,6 +37,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
 builder.Services.AddHsts(options =>
 {
+    // Tell browsers to use HTTPS for one year after a successful HTTPS visit.
     options.MaxAge = TimeSpan.FromDays(365);
     options.IncludeSubDomains = false;
     options.Preload = false;
@@ -54,9 +56,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         connectionString,
         ServerVersion.AutoDetect(connectionString)));
 
+// ASP.NET Core Identity hashes passwords and manages sign-in tokens and lockout state.
 builder.Services.AddIdentity<ApplicationUser, IdentityRole<int>>(options =>
     {
         options.User.RequireUniqueEmail = true;
+        // Slow password guessing by temporarily locking accounts after repeated failures.
         options.Lockout.AllowedForNewUsers = true;
         options.Lockout.MaxFailedAccessAttempts = 5;
         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
@@ -71,12 +75,14 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/login";
     options.AccessDeniedPath = "/access-denied";
+    // In deployed environments, browsers must only send the sign-in cookie over HTTPS.
     options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
         ? CookieSecurePolicy.SameAsRequest
         : CookieSecurePolicy.Always;
 });
 
 builder.Services.AddAntiforgery(options =>
+    // Keep the anti-forgery cookie on HTTPS outside local development.
     options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
         ? CookieSecurePolicy.SameAsRequest
         : CookieSecurePolicy.Always);
@@ -84,6 +90,7 @@ builder.Services.AddAntiforgery(options =>
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    // Limit repeated login and registration attempts by client IP.
     options.AddPolicy("login", context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -111,6 +118,8 @@ builder.Services.AddAuthorization(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews(options =>
+    // Validate anti-forgery tokens globally on unsafe MVC requests (for example POST/PUT/DELETE).
+    // This token check is the CSRF defense; HTTPS-only cookies are an additional safeguard.
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 var app = builder.Build();
@@ -177,6 +186,7 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error/Error");
     app.UseHsts();
+    // Do not process state-changing requests if the trusted proxy says the request was plain HTTP.
     app.Use(async (context, next) =>
     {
         if (!context.Request.IsHttps &&
@@ -196,14 +206,17 @@ app.Use(async (context, next) =>
 {
     context.Response.OnStarting(() =>
     {
+        // Reduce disclosure of server/framework details.
         context.Response.Headers.Remove("Server");
         context.Response.Headers.Remove("X-Powered-By");
         return Task.CompletedTask;
     });
 
+    // A fresh unpredictable nonce lets the CSP allow this response's approved inline scripts only.
     var nonce = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
     context.Items["CspNonce"] = nonce;
 
+    // Restrict script execution and resource origins; keep the allowlist aligned with app dependencies.
     context.Response.Headers["Content-Security-Policy"] =
         $"default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; " +
         $"form-action 'self'; script-src 'self' 'nonce-{nonce}'; " +
@@ -211,6 +224,7 @@ app.Use(async (context, next) =>
         "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; " +
         "img-src 'self' data: blob: https://cache.kartverket.no; " +
         "connect-src 'self' https://ws.geonorge.no https://cache.kartverket.no https://api.kartverket.no";
+    // Add browser-side safeguards against MIME sniffing, framing/clickjacking, and excess referrer data.
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["X-Frame-Options"] = "DENY";
     context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
